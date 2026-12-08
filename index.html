@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14231f"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<title>Stronger on the Bike</title>
+<style>
+:root{--bg:#101a18;--panel:#1a2925;--panel2:#22332e;--txt:#f2f5ef;--muted:#a9b8b0;--green:#a6e2bd;--line:#344840;--gold:#e5c78b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:24px 18px 16px;background:linear-gradient(145deg,#203b31,#111c19);position:sticky;top:0;z-index:3}
+.brand{font-size:12px;letter-spacing:2px;color:var(--green);font-weight:800}.hero{font-size:27px;font-weight:850;margin:7px 0 4px}.sub{color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;padding:12px 14px;overflow:auto;background:var(--bg);position:sticky;top:106px;z-index:2}
+nav button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:12px;padding:10px 13px;font-weight:650;white-space:nowrap}
+nav button.active,.primary{background:var(--green);color:#102018;border-color:var(--green)}
+main{padding:6px 14px 90px;max-width:760px;margin:auto}.view{display:none}.view.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted)}.small{font-size:13px}.big{font-size:30px;font-weight:850}
+.progress{height:8px;background:#344840;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--green);width:0}
+.exercise{border:1px solid var(--line);border-radius:16px;margin:10px 0;background:var(--panel);overflow:hidden}
+.exhead{padding:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer}
+.exbody{padding:0 14px 15px;display:none}.exercise.open .exbody{display:block}
+h2{font-size:20px;margin:20px 2px 8px}h3{margin:5px 0 3px;font-size:17px}
+ul{padding-left:20px;line-height:1.55}.warning{background:#302c20;border:1px solid #62563a;padding:11px;border-radius:12px;color:#f2dfb6;font-size:13px}
+.sets{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.set{display:flex;align-items:center;gap:6px;background:var(--panel2);padding:9px;border-radius:11px;font-size:13px}
+input[type=checkbox]{accent-color:#9cdbb5;width:19px;height:19px}input[type=text],input[type=number],textarea{width:100%;background:#101a18;color:var(--txt);border:1px solid var(--line);padding:11px;border-radius:10px;margin:6px 0 10px;font:inherit}
+.timer{font-size:42px;font-weight:850;text-align:center;letter-spacing:1px;margin:12px}
+button{cursor:pointer}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+a{color:var(--green)}.day{padding:12px;background:var(--panel2);border-radius:12px;margin:7px 0}
+footer{position:fixed;bottom:0;left:0;right:0;background:#101a18ee;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:4}
+footer span{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="brand">WINTER CYCLING TRAINING · 2026/27</div><div class="hero">STRONGER ON THE BIKE</div><div class="sub">Tvoje zimní příprava. Síla, vytrvalost, stabilita.</div></header>
+<nav>
+<button class="active" data-tab="home">Přehled</button><button data-tab="strength">Silový trénink</button><button data-tab="week">Týden</button><button data-tab="history">Historie</button>
+</nav>
+<main>
+<section id="home" class="view active">
+<div class="card"><div class="row"><div><div class="muted small">ÚTERNÍ TRÉNINK</div><h2 style="margin:5px 0">Síla pro cyklistiku</h2></div><div style="font-size:28px">🚴</div></div>
+<div class="row"><div><div class="big" id="homeDone">0/9</div><div class="muted small">cviků dokončeno</div></div><div><div class="big" id="homePct">0%</div><div class="muted small">postup</div></div></div><div class="progress"><span id="homeBar"></span></div><button class="btn primary" onclick="showTab('strength')">Otevřít trénink →</button></div>
+<h2>Týdenní plán</h2>
+<div class="day">🌙 <b>Pondělí</b> · Volno a regenerace</div><div class="day">🏋️ <b>Úterý</b> · Silový trénink</div><div class="day">🏃 <b>Středa</b> · Delší běh nebo kolo</div><div class="day">🌙 <b>Čtvrtek</b> · Volno a regenerace</div><div class="day">🏃 <b>Pátek</b> · Běh</div><div class="day">🚴 <b>Sobota</b> · Kolo nebo delší běh</div><div class="day">🥾🏊 <b>Neděle</b> · Dopoledne turistika/běh, večer plavání</div>
+<div class="card"><b>Rychlý časovač</b><div class="timer" id="timer">00:00</div><div class="actions"><button class="btn primary" id="startTimer">Start</button><button class="btn" id="pauseTimer">Pauza</button><button class="btn" id="resetTimer">Reset</button></div><p class="muted small">Stopky měří čas tréninku i odpočinku. Při přepnutí záložky běží dál.</p></div>
+</section>
+<section id="strength" class="view">
+<div class="card"><div class="row"><b>Úterý · Silový trénink</b><span class="muted small">cca 60 min</span></div><div class="progress"><span id="strengthBar"></span></div><div class="muted small" id="strengthCount">0 z 9 cviků hotovo</div></div>
+<h2>1. Zahřátí · 7 minut</h2>
+<div class="card"><b>Rotoped · 5 minut</b><p class="muted small">Lehký odpor, plynulé šlapání, kadence přibližně 80–90 ot./min. Bez tlačení do těžkého převodu.</p><b>Mobilizace · 2 minuty</b><div id="warmups"></div></div>
+<h2>2. Hlavní část · 9 cviků</h2><div id="exercises"></div>
+<h2>3. Závěrečné protažení · 5 minut</h2><div class="card" id="stretches"></div>
+<div class="card"><h3>Poznámky po tréninku</h3><textarea id="notes" rows="3" placeholder="Energie, obtížnost, koleno, co příště upravit…"></textarea><button class="btn primary" onclick="saveSession()">Uložit trénink do historie</button></div>
+</section>
+<section id="week" class="view"><h2>Tvůj týden</h2><p class="muted">Pravidelný rytmus s prostorem na regeneraci.</p><div id="weeklist"></div></section>
+<section id="history" class="view"><h2>Historie tréninků</h2><div id="historyList" class="card"><p class="muted">Zatím tu nejsou uložené tréninky. Po prvním tréninku se objeví zde.</p></div><button class="btn" onclick="exportData()">Exportovat moje záznamy</button></section>
+</main>
+<footer><span>STRONGER ON THE BIKE · Osobní tréninkový deník</span></footer>
+<script>
+const exercises=[
+["Goblet squat","3 × 10","Kettlebell","Stehna, hýždě",["Kettlebell drž oběma rukama před hrudníkem.","Chodidla přibližně na šířku ramen, zpevni břicho.","Posílej pánev dolů a mírně dozadu.","Vstávej plynule přes celé chodidlo."],"Kolena směřují za špičkami, nepropadej dovnitř, paty nezvedej. Nechoď do hloubky, která vyvolává bolest."],
+["Rumunský mrtvý tah","3 × 10","Kettlebell","Hamstringy, hýždě",["Kettlebell drž před stehny.","Kolena lehce povol a posuň zadek dozadu.","Předkláněj trup s rovnými zády, závaží podél stehen.","Vrať se nahoru zatnutím hýždí."],"Nehrb záda, nepřetěžuj bedra a nezaměňuj pohyb za dřep. Rozsah přizpůsob pohyblivosti."],
+["Glute bridge","3 × 12","Podložka","Hýždě",["Lehni si na záda, pokrč kolena a chodidla polož na zem.","Zpevni břicho a zvedni pánev.","Vytvoř přibližně přímku od ramen ke kolenům.","Nahoře zatni hýždě a pomalu spusť."],"Neprohýbej bedra, neodrážej se, tlač přes chodidla."],
+["Lateral band walk","2 × 10 kroků na každou stranu","Odporová guma","Boční stabilizátory kyčlí",["Gumu dej nad kolena.","Mírně pokrč kolena a kyčle.","Udržuj napětí gumy a dělej malé kroky do strany.","Vrať se stejným způsobem."],"Kolena drž ve směru špiček, nehoupej trupem a nedělej příliš velké kroky."],
+["TRX přítahy · TRX Row","3 × 10","TRX","Záda, mezilopatkové svaly, paže",["Uchop madla TRX a nakloň tělo dozadu.","Zpevni břicho, tělo drž v jedné linii.","Přitáhni hrudník směrem k madlům.","Pomalu se vrať zpět."],"Neprohýbej bedra, nezvedej ramena k uším a nehoupej tělem."],
+["Y-T-W","2 × 8 každá pozice","Podložka","Horní záda, ramena",["Lehni si na břicho.","Ruce zvedej do tvaru Y.","Poté do tvaru T.","Nakonec pokrč lokty do tvaru W. Každou pozici krátce podrž."],"Nezvedej ramena k uším, neprohýbej bedra. Ruce zvedej jen kousek nad podložku."],
+["Dead bug","3 × 8 na každou stranu","Podložka","Hluboký stabilizační systém",["Lehni na záda a zvedni ruce ke stropu.","Kolena drž nad kyčlemi.","Pomalu spouštěj levou ruku a pravou nohu.","Vrať se a vystřídej strany."],"Bedra se nesmí výrazně odlepovat od podložky. Pohyb pomalu, nezadržuj dech."],
+["Plank · prkno","3 × 20–30 sekund","Podložka","Střed těla",["Opři se o předloktí, lokty pod rameny.","Zvedni tělo.","Zpevni břicho a hýždě.","Udržuj přímou linii a pravidelně dýchej."],"Nepadni v bedrech, nezvedej zadek příliš vysoko. Lehčí varianta na kolenou."],
+["Boční plank","2 × 20 sekund na každou stranu","Podložka","Boční stabilita trupu",["Lehni si na bok a opři se o předloktí.","Rameno drž nad loktem.","Zvedni pánev a drž stabilní polohu.","Pro lehčí variantu pokrč kolena."],"Pánev neotáčej dopředu ani dozadu a nezadržuj dech."]
+];
+const warm=["10× kroužení rameny","10× kroužení kyčlemi","10× pomalé výpony na špičky","8× lehký předklon v kyčlích"];
+const stretch=["Přední strana stehen · 20–30 s","Zadní strana stehen · 20–30 s","Hýždě · 20–30 s","Kyčelní flexory · 20–30 s","Hrudník a ramena · 20–30 s"];
+let state=JSON.parse(localStorage.getItem("scb_state")||'{"sets":{},"weights":{},"history":[]}');
+let elapsed=0, interval=null;
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem("scb_state",JSON.stringify(state));updateProgress()}
+function updateProgress(){let count=exercises.filter((e,i)=>Array.from({length:parseInt(e[1])||3},(_,j)=>state.sets[i+"-"+j]).every(Boolean)).length; // completion based on all sets
+$("homeDone").textContent=count+"/9";$("homePct").textContent=Math.round(count/9*100)+"%";$("homeBar").style.width=count/9*100+"%";$("strengthBar").style.width=count/9*100+"%";$("strengthCount").textContent=count+" z 9 cviků hotovo"}
+function showTab(id){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));if(id==="history")renderHistory();window.scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$("warmups").innerHTML=warm.map((x,i)=>`<label class="set"><input type="checkbox" data-warm="${i}"> ${x}</label>`).join("");
+$("stretches").innerHTML=stretch.map((x,i)=>`<label class="set"><input type="checkbox" data-stretch="${i}"> ${x}</label>`).join("");
+$("weeklist").innerHTML=["Pondělí · Volno","Úterý · Silový trénink","Středa · Delší běh nebo kolo","Čtvrtek · Volno","Pátek · Běh","Sobota · Kolo nebo delší běh","Neděle · Dopoledne turistika/běh, večer plavání"].map(x=>`<div class="day">${x}</div>`).join("");
+$("exercises").innerHTML=exercises.map((e,i)=>{let sets=e[1].startsWith("2")?2:3;return `<article class="exercise" id="ex${i}"><div class="exhead" onclick="this.parentElement.classList.toggle('open')"><div><div class="muted small">CVIK ${i+1} · ${e[3]}</div><h3>${e[0]}</h3><div class="muted small">${e[1]} · ${e[2]}</div></div><span>＋</span></div><div class="exbody"><p><b>Provedení</b></p><ul>${e[4].map(s=>`<li>${s}</li>`).join("")}</ul><div class="warning"><b>Na co pozor:</b> ${e[5]}</div><p><b>Odškrtni každou sérii</b></p><div class="sets">${Array.from({length:sets},(_,j)=>`<label class="set"><input type="checkbox" data-set="${i}-${j}" ${state.sets[i+"-"+j]?"checked":""}> Série ${j+1}</label>`).join("")}</div><label class="small muted">Použitá váha / poznámka</label><input type="text" placeholder="Např. 8 kg" data-weight="${i}" value="${(state.weights[i]||"").replaceAll('"','&quot;')}"><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e[0]+" proper form exercise tutorial")}">▶ Najít video ukázku na YouTube</a></div></article>`}).join("");
+document.querySelectorAll("[data-set]").forEach(c=>c.onchange=()=>{state.sets[c.dataset.set]=c.checked;persist()});
+document.querySelectorAll("[data-weight]").forEach(c=>c.onchange=()=>{state.weights[c.dataset.weight]=c.value;persist()});
+$("notes").value=state.notes||"";$("notes").onchange=()=>{state.notes=$("notes").value;persist()};
+function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function tick(){elapsed++;$("timer").textContent=fmt(elapsed)}
+$("startTimer").onclick=()=>{if(!interval)interval=setInterval(tick,1000)};$("pauseTimer").onclick=()=>{clearInterval(interval);interval=null};$("resetTimer").onclick=()=>{clearInterval(interval);interval=null;elapsed=0;$("timer").textContent="00:00"};
+function saveSession(){let completed=exercises.filter((e,i)=>{let n=e[1].startsWith("2")?2:3;return Array.from({length:n},(_,j)=>state.sets[i+"-"+j]).every(Boolean)}).length;state.history.unshift({date:new Date().toLocaleString("cs-CZ"),completed,elapsed,weights:{...state.weights},notes:state.notes||""});state.sets={};state.weights={};state.notes="";persist();$("notes").value="";document.querySelectorAll("[data-set]").forEach(c=>c.checked=false);document.querySelectorAll("[data-weight]").forEach(c=>c.value="");renderHistory();alert("Trénink byl uložen do historie.");}
+function renderHistory(){let h=state.history||[];$("historyList").innerHTML=h.length?h.map(x=>`<div class="day"><b>${x.date}</b><br>${x.completed}/9 cviků dokončeno · čas ${fmt(x.elapsed||0)}<br><span class="muted small">${Object.entries(x.weights||{}).filter(([k,v])=>v).map(([k,v])=>exercises[k][0]+": "+v).join(" · ")}</span><p class="small">${(x.notes||"").replaceAll("<","&lt;")}</p></div>`).join(""):"<p class='muted'>Zatím tu nejsou uložené tréninky.</p>"}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="stronger-on-the-bike-zaznamy.json";a.click();URL.revokeObjectURL(a.href)}
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+updateProgress();
+</script>
+</body></html>
